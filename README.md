@@ -361,6 +361,9 @@ In this example, the populated root filesystem will look like this:
 
 ```text
 rootfs/
+├── etc
+│   ├── hosts
+│   └── resolv.conf
 ├── lib
 │   └── x86_64-linux-gnu
 │       └── libc.so.6
@@ -368,6 +371,12 @@ rootfs/
 │   └── ld-linux-x86-64.so.2
 └── helloworld
 ```
+
+When `APPELFLOADER_AUTOGEN` is enabled (the default), the ELF Loader creates
+`/etc/resolv.conf` and `/etc/hosts` from the available network configuration
+when the unikernel starts. If automatic generation is disabled, or the mounted
+root filesystem is not writable, create the `etc/` directory and the required
+configuration files in `rootfs/` before running the application.
 
 Because the official dynamic loader maps the application and libraries into memory, the `elfloader` unikernel must be configured with `posix-mmap`, `ukvmem`, and `vfscore`.
 For 9pfs, also make sure that you configured `vfscore` to automatically mount a host shared filesystem: Under `Library Configuration -> vfscore: Configuration` select `Automatically mount a root filesystem`, set `Default root filesystem` to `9PFS`, and ensure that `Default root device` is to `fs0`.
