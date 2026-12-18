@@ -37,7 +37,7 @@ git clone https://github.com/unikraft/dynamic-apps
 Run a simple `helloworld` binary, by running, while inside the `elfloader` directory:
 
 ```console
-kraft run --target elfloader-qemu-x86_64-initrd-strace --plat qemu --initrd ../dynamic-apps/lang/c/helloworld/:/ -- /helloworld
+kraft run --target elfloader-qemu-x86_64-initrd-strace --plat qemu --initrd ../dynamic-apps/lang/c/helloworld:/ -- /helloworld
 ```
 
 Because we used an `strace` target, the output of the program also consists of system calls invoked by the Linux binary after loading.
